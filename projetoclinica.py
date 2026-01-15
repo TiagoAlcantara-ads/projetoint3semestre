@@ -17,12 +17,12 @@ def cadastrar_paciente(pacientes):
     print("\n--- Cadastro de Paciente ---")
     nome = input("Nome: ").strip()
     if not nome:
-        print("⚠ Nome não pode ser vazio.")
+        print("Nome não pode ser vazio.")
         return
     try:
         idade = int(input("Idade: "))
     except ValueError:
-        print("⚠ Idade inválida! Digite um número inteiro.")
+        print("Idade inválida! Digite um número inteiro.")
         return
     telefone = input("Telefone: ").strip()
 
@@ -33,7 +33,7 @@ def cadastrar_paciente(pacientes):
         "atendimento": None
     }
     pacientes.append(paciente)
-    print(f"✅ Paciente '{nome}' cadastrado com sucesso!")
+    print(f" Paciente '{nome}' cadastrado com sucesso!")
 
 # ---------------------------
 # ESTATÍSTICAS
@@ -69,7 +69,7 @@ def buscar_paciente(pacientes):
             status = p["atendimento"] if p["atendimento"] else "Não verificado"
             print(f"- Nome: {p['nome']} | Idade: {p['idade']} | Telefone: {p['telefone']} | Atendimento: {status}")
     else:
-        print("⚠ Nenhum paciente encontrado com esse nome.")
+        print("Nenhum paciente encontrado com esse nome.")
 
 # ---------------------------
 # LISTAR PACIENTES
@@ -90,7 +90,7 @@ def listar_pacientes(pacientes):
 def verificar_atendimento(pacientes):
     print("\n--- Verificação de Atendimento ---")
     if not pacientes:
-        print("⚠ Nenhum paciente cadastrado!")
+        print("Nenhum paciente cadastrado!")
         return
 
     listar_pacientes(pacientes)
@@ -98,10 +98,10 @@ def verificar_atendimento(pacientes):
     try:
         indice = int(input("\nDigite o número do paciente que deseja verificar: ")) - 1
         if indice < 0 or indice >= len(pacientes):
-            print("⚠ Número inválido!")
+            print("Número inválido!")
             return
     except ValueError:
-        print("⚠ Entrada inválida! Digite um número.")
+        print("Entrada inválida! Digite um número.")
         return
 
     paciente = pacientes[indice]
@@ -117,17 +117,17 @@ def verificar_atendimento(pacientes):
     emergencia = C and (B or D)
 
     print("\n--- Resultado ---")
-    print(f"Consulta Normal: {'✅ Pode ser atendido' if consulta_normal else '❌ Não pode ser atendido'}")
-    print(f"Emergência: {'✅ Pode ser atendido' if emergencia else '❌ Não pode ser atendido'}")
+    print(f"Consulta Normal: {' Pode ser atendido' if consulta_normal else '❌ Não pode ser atendido'}")
+    print(f"Emergência: {' Pode ser atendido' if emergencia else '❌ Não pode ser atendido'}")
 
     if not consulta_normal and not emergencia:
-        status = "❌ Nenhum atendimento permitido"
+        status = " Nenhum atendimento permitido"
     elif consulta_normal and not emergencia:
-        status = "🟦 Consulta Normal"
+        status = "Consulta Normal"
     elif emergencia and not consulta_normal:
-        status = "🟨 Emergência"
+        status = "Emergência"
     else:
-        status = "🟩 Ambas modalidades"
+        status = "Ambas modalidades"
 
     paciente["atendimento"] = status
     print(f"\n Registro atualizado para o paciente '{paciente['nome']}'.")
@@ -148,7 +148,7 @@ def gerenciar_fila(fila):
             nome = input("Nome do paciente: ").strip()
             cpf = input("CPF do paciente: ").strip()
             fila.append({"nome": nome, "cpf": cpf})
-            print(f"✅ Paciente '{nome}' adicionado à fila.")
+            print(f"Paciente '{nome}' adicionado à fila.")
         elif opc == "2":
             if fila:
                 prox = fila.popleft()
